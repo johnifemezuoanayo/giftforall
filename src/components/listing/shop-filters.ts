@@ -4,6 +4,7 @@ export type SortId = "recommended" | "price-low" | "price-high";
 export type PriceId = "all" | "under-25" | "25-50" | "50-100" | "100-plus";
 
 export type Filters = {
+  search: string;
   interests: InterestId[];
   price: PriceId;
   retailers: RetailerId[];
@@ -11,6 +12,7 @@ export type Filters = {
 };
 
 export const emptyFilters: Filters = {
+  search: "",
   interests: [],
   price: "all",
   retailers: [],
@@ -38,7 +40,14 @@ export function matchesPrice(product: Product, price: PriceId) {
 }
 
 export function filterProducts(products: Product[], filters: Filters) {
+  const search = filters.search.trim().toLowerCase();
   const matching = products.filter((product) => {
+    if (
+      search &&
+      !`${product.name} ${product.description} ${product.details ?? ""}`.toLowerCase().includes(search)
+    ) {
+      return false;
+    }
     if (filters.interests.length > 0 && !product.interests.some((id) => filters.interests.includes(id))) return false;
     if (filters.retailers.length > 0 && !filters.retailers.includes(product.retailer)) return false;
     return matchesPrice(product, filters.price);
@@ -50,5 +59,10 @@ export function filterProducts(products: Product[], filters: Filters) {
 }
 
 export function countActiveFilters(filters: Filters) {
-  return filters.interests.length + filters.retailers.length + (filters.price === "all" ? 0 : 1);
+  return (
+    filters.interests.length +
+    filters.retailers.length +
+    (filters.price === "all" ? 0 : 1) +
+    (filters.search.trim() ? 1 : 0)
+  );
 }

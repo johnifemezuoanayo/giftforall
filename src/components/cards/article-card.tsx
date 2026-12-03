@@ -5,7 +5,7 @@ import type { Article } from "@/types";
 
 type ArticleCardProps = {
   article: Article;
-  variant?: "feature" | "standard" | "compact";
+  variant?: "feature" | "standard" | "compact" | "title-only" | "title-only-short";
 };
 
 function ReadLink({ article }: { article: Article }) {
@@ -29,6 +29,30 @@ function Meta({ article }: { article: Article }) {
 }
 
 export function ArticleCard({ article, variant = "standard" }: ArticleCardProps) {
+  if (variant === "title-only" || variant === "title-only-short") {
+    return (
+      <Link href={article.href} className="group block">
+        <div
+          className={`relative overflow-hidden bg-sand ${
+            variant === "title-only-short" ? "aspect-[3/2] sm:aspect-[5/4]" : "aspect-[4/3] md:aspect-square"
+          }`}
+        >
+          <Image
+            src={article.image.src}
+            alt={article.image.alt}
+            fill
+            sizes="(min-width: 768px) 32vw, 100vw"
+            quality={70}
+            className="object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]"
+          />
+        </div>
+        <h3 className="mt-4 font-display text-xl leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 md:text-2xl">
+          {article.title}
+        </h3>
+      </Link>
+    );
+  }
+
   if (variant === "compact") {
     return (
       <Link href={article.href} className="group grid grid-cols-[112px_1fr] gap-5 md:grid-cols-[150px_1fr]">

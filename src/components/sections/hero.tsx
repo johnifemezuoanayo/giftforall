@@ -5,14 +5,15 @@ import { HeroSlider } from "./hero-slider";
 
 export function Hero({ shortcuts, slides }: { shortcuts: HeroShortcut[]; slides: HeroSlide[] }) {
   return (
-    <section aria-labelledby="hero-title" className="bg-forest-dark">
-      <nav aria-label="Popular gift shortcuts" className="py-2.5">
+    <section aria-labelledby="hero-title">
+      <HeroSlider slides={slides} />
+      <nav aria-label="Popular gift shortcuts" className="bg-brand py-2.5">
         <ul className="no-scrollbar container-page flex snap-x gap-3 overflow-x-auto xl:grid xl:grid-cols-6 xl:overflow-visible">
           {shortcuts.map((shortcut) => (
             <li key={shortcut.href} className="w-[190px] shrink-0 snap-start xl:w-auto">
               <Link
                 href={shortcut.href}
-                className="group flex h-14 items-center overflow-hidden rounded-lg bg-white transition-shadow hover:shadow-[0_0_0_2px_var(--color-gold)] md:h-16"
+                className="group flex h-14 items-center overflow-hidden rounded-full bg-white transition-shadow hover:shadow-[0_0_0_2px_var(--color-gold)] md:h-16"
               >
                 <span className="relative h-full w-14 shrink-0 overflow-hidden bg-sand md:w-16">
                   <Image
@@ -30,8 +31,6 @@ export function Hero({ shortcuts, slides }: { shortcuts: HeroShortcut[]; slides:
           ))}
         </ul>
       </nav>
-
-      <HeroSlider slides={slides} />
     </section>
   );
 }

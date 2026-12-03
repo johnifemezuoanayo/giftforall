@@ -6,6 +6,7 @@ import { GiftFinder } from "@/components/gift-finder/gift-finder";
 import { GiftIcon } from "@/components/icons/promise-icons";
 import { getCategories, getContent, getListingPages, getProducts } from "@/lib/api";
 import type { FinderOccasion } from "@/types";
+import { homeUrl } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Gift Finder",
@@ -47,7 +48,7 @@ export default async function GiftFinderPage() {
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1 text-xs text-stone">
             <li>
-              <Link href="/" className="hover:text-forest hover:underline">
+              <Link href={homeUrl} className="hover:text-forest hover:underline">
                 Home
               </Link>
             </li>

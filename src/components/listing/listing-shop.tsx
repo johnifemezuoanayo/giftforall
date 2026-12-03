@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronDown, SlidersHorizontal, X } from "lucide-react";
+import { Check, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import { ProductCard } from "@/components/product/product-card";
 import { retailers } from "@/lib/retailers";
 import type { Article, Interest, InterestId, Product, RetailerId } from "@/types";
@@ -71,10 +71,19 @@ export function ListingShop({ gridTitle, products, interests, guide, children }:
   }
 
   function clearAll() {
-    updateFilters({ interests: [], price: "all", retailers: [] });
+    updateFilters({ search: "", interests: [], price: "all", retailers: [] });
   }
 
   const activeChips: { key: string; label: string; remove: () => void }[] = [
+    ...(filters.search.trim()
+      ? [
+          {
+            key: "search",
+            label: `Search: ${filters.search.trim()}`,
+            remove: () => updateFilters({ search: "" }),
+          },
+        ]
+      : []),
     ...filters.interests.map((id) => ({
       key: id,
       label: interests.find((interest) => interest.id === id)?.label ?? id,
@@ -148,24 +157,38 @@ export function ListingShop({ gridTitle, products, interests, guide, children }:
           </p>
         </div>
 
-        <div className="mt-6 flex flex-col gap-3 border-y border-line py-3 md:flex-row md:items-center md:justify-between">
-          <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0" role="group" aria-label="Filter by price">
-            {priceOptions.map((option) => {
-              const active = filters.price === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  onClick={() => updateFilters({ price: active ? "all" : option.id })}
-                  aria-pressed={active}
-                  className={`h-9 shrink-0 rounded-full border px-4 text-sm transition-colors ${
-                    active ? "border-forest bg-forest text-white" : "border-line bg-white hover:border-forest hover:text-forest"
-                  }`}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
+        <div className="mt-6 flex flex-col gap-3 border-y border-line py-3 xl:flex-row xl:items-center xl:justify-between">
+          <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
+            <label className="relative block shrink-0 sm:w-56">
+              <span className="sr-only">Search products</span>
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-stone" aria-hidden />
+              <input
+                type="search"
+                value={filters.search}
+                onChange={(event) => updateFilters({ search: event.target.value })}
+                placeholder="Search products..."
+                className="h-10 w-full rounded-full border border-line bg-white pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-stone focus:border-forest"
+              />
+            </label>
+
+            <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="group" aria-label="Filter by price">
+              {priceOptions.map((option) => {
+                const active = filters.price === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => updateFilters({ price: active ? "all" : option.id })}
+                    aria-pressed={active}
+                    className={`h-9 shrink-0 rounded-full border px-4 text-sm transition-colors ${
+                      active ? "border-forest bg-forest text-white" : "border-line bg-white hover:border-forest hover:text-forest"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="flex items-center gap-2">

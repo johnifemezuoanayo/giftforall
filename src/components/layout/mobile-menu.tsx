@@ -24,7 +24,7 @@ export function MobileMenu({ open, onClose, onOpenSearch }: MobileMenuProps) {
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50">
           <motion.div
             className="absolute inset-0 bg-ink/40"
             initial={{ opacity: 0 }}

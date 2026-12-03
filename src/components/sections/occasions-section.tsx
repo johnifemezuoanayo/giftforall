@@ -17,9 +17,9 @@ export function OccasionsSection({ occasions }: { occasions: Occasion[] }) {
           />
         </Reveal>
 
-        <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 scroll-px-5 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 md:gap-5 lg:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-5 lg:grid-cols-3">
           {occasions.map((occasion, index) => (
-            <li key={occasion.id} className="w-[78vw] shrink-0 snap-start sm:w-auto">
+            <li key={occasion.id} className="min-w-0">
               <Reveal delay={(index % 3) * 0.06}>
                 <OccasionCard occasion={occasion} />
               </Reveal>

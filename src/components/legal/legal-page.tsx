@@ -1,4 +1,5 @@
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { homeUrl } from "@/config/site";
 
 export type LegalSection = {
   heading: string;
@@ -19,7 +20,7 @@ export function LegalPage({ title, href, updated, intro, sections, contactEmail 
     <div className="container-page pb-20 pt-4 md:pb-28 md:pt-6">
       <Breadcrumbs
         crumbs={[
-          { label: "Home", href: "/" },
+          { label: "Home", href: homeUrl },
           { label: title, href },
         ]}
       />

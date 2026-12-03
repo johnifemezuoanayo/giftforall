@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/cards/article-card";
 import { ProductCard } from "@/components/product/product-card";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { siteUrl } from "@/config/site";
+import { homeUrl, siteUrl } from "@/config/site";
 import { getContent, getProducts } from "@/lib/api";
 import { getGuide, getProductsForGuide } from "@/lib/catalog";
 
@@ -53,7 +53,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
       />
       <Breadcrumbs
         crumbs={[
-          { label: "Home", href: "/" },
+          { label: "Home", href: homeUrl },
           { label: "Gift guides", href: "/guides" },
           { label: guide.title, href: guide.href },
         ]}

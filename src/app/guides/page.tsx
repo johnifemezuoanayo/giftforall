@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArticleCard } from "@/components/cards/article-card";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { getContent } from "@/lib/api";
+import { homeUrl } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Gift guides",
@@ -17,7 +18,7 @@ export default async function GuidesPage() {
     <div className="container-page pb-20 pt-4 md:pb-28 md:pt-6">
       <Breadcrumbs
         crumbs={[
-          { label: "Home", href: "/" },
+          { label: "Home", href: homeUrl },
           { label: "Gift guides", href: "/guides" },
         ]}
       />

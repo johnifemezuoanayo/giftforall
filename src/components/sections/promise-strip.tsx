@@ -44,7 +44,7 @@ export function PromiseStrip() {
             <li key={title}>
               <Reveal delay={0.08 * index} className="group flex flex-col items-center text-center">
                 <span className="grid size-28 place-items-center rounded-full bg-white shadow-[0_8px_24px_-16px_rgba(15,90,58,0.45)] transition-transform duration-500 ease-soft group-hover:-translate-y-1 md:size-[7.5rem]">
-                  <Icon className="size-[4.75rem] md:size-20 text-forest transition-transform duration-500 ease-soft group-hover:scale-105" />
+                  <Icon className="size-[4.75rem] md:size-20 text-brand transition-transform duration-500 ease-soft group-hover:scale-105" />
                 </span>
                 <h3 className="mt-5 text-[0.95rem] font-semibold uppercase tracking-[0.18em] text-ink md:text-base">
                   {title}

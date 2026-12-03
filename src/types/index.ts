@@ -34,6 +34,7 @@ export type Product = {
   retailer: RetailerId;
   image: Photo;
   affiliateUrl: string;
+  clicks: number;
   badge?: string;
   // Longer write-up shown on product grids.
   details?: string;

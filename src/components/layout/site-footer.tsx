@@ -14,7 +14,7 @@ export async function SiteFooter() {
 
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo className="text-forest" />
+            <Logo size="large" className="text-forest" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-soft">{site.description}</p>
             <p className="eyebrow mt-8 text-stone">Follow along</p>
             <ul className="mt-3 flex flex-wrap gap-3">
@@ -61,7 +61,7 @@ export async function SiteFooter() {
           <p className="mt-3 max-w-3xl text-xs leading-relaxed text-stone">
             {site.name} is a gift discovery website. We don&apos;t sell products ourselves. When you click a link to a
             retailer such as Amazon or Temu and make a purchase, we may earn a commission from qualifying purchases, at
-            no extra cost to you. As an Amazon Associate we earn from qualifying purchases. Prices and availability are
+            no extra cost to you. As an Amazon Associate I earn from qualifying purchases. Prices and availability are
             set by each retailer and may change at any time.
           </p>
         </div>

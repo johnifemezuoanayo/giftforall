@@ -30,7 +30,7 @@ export default async function AffiliateDisclosurePage() {
         {
           heading: "Amazon",
           paragraphs: [
-            "As an Amazon Associate we earn from qualifying purchases.",
+            "As an Amazon Associate I earn from qualifying purchases.",
             "Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.",
           ],
         },

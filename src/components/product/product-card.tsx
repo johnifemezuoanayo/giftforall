@@ -35,6 +35,7 @@ export function ProductCard({
 
   const retailerName = getRetailerName(product.retailer);
   const saved = isReady && isSaved(product.id);
+  const clickCount = product.clicks ?? 0;
   const hasExtra = Boolean(product.video || product.altImage);
 
   function switchMedia(show: boolean, fromHover: boolean) {
@@ -74,7 +75,7 @@ export function ProductCard({
   return (
     <article className="group @container flex h-full flex-col">
       <div
-        className="relative aspect-[4/5] overflow-hidden bg-sand"
+        className="relative aspect-[4/3] overflow-hidden bg-sand"
         onMouseEnter={() => hasExtra && switchMedia(true, true)}
         onMouseLeave={() => hasExtra && switchMedia(false, true)}
       >
@@ -144,9 +145,8 @@ export function ProductCard({
       </div>
 
       <div className="flex flex-1 flex-col pt-3 @[14rem]:pt-4">
-        <p className="eyebrow text-[0.65rem] text-olive">Available at {retailerName}</p>
         <h3
-          className={`mt-1.5 font-semibold leading-snug ${showDetails ? "text-lg @[22rem]:text-xl" : "text-[0.95rem] @[14rem]:text-[1.05rem]"}`}
+          className={`font-product font-semibold leading-snug ${showDetails ? "text-lg @[22rem]:text-xl" : "text-[0.95rem] @[14rem]:text-[1.05rem]"}`}
         >
           <Link href={getProductHref(product)} className="underline-offset-4 hover:underline">
             {product.name}
@@ -154,9 +154,9 @@ export function ProductCard({
         </h3>
 
         {showDetails && product.details ? (
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{product.details}</p>
+          <p className="mt-2 text-sm leading-snug text-ink-soft">{product.details}</p>
         ) : (
-          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-stone">{product.description}</p>
+          <p className="mt-1.5 line-clamp-4 text-sm leading-snug text-stone">{product.description}</p>
         )}
 
         {tags.length > 0 && (
@@ -190,7 +190,7 @@ export function ProductCard({
               type="button"
               onClick={() => toggleSaved(product)}
               aria-pressed={saved}
-              aria-label={saved ? `Remove ${product.name} from saved items` : `Save ${product.name} for later`}
+              aria-label={`${saved ? `Remove ${product.name} from saved items` : `Save ${product.name} for later`}. ${clickCount.toLocaleString()} clicks`}
               className={`flex h-10 items-center justify-center gap-1.5 border px-4 text-sm font-semibold transition-colors duration-300 active:scale-[0.98] @[16rem]:h-11 ${
                 saved ? "border-clay bg-clay/10 text-clay-dark" : "border-line hover:border-ink"
               }`}
@@ -205,8 +205,12 @@ export function ProductCard({
                 <Heart className={`size-4 ${saved ? "fill-clay text-clay" : ""}`} aria-hidden />
               </motion.span>
               {saved ? "Saved" : "Save"}
+              <span className="text-xs opacity-70">{clickCount.toLocaleString()}</span>
             </button>
           </div>
+          <p className="mt-2 text-xs leading-relaxed text-stone">
+            We may earn a commission if you buy through this link.
+          </p>
         </div>
       </div>
     </article>

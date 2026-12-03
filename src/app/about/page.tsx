@@ -10,6 +10,7 @@ import { unsplash } from "@/lib/images";
 import { ContactSection } from "@/components/about/contact-section";
 import { BagIcon, GiftIcon, UnlockIcon } from "@/components/icons/promise-icons";
 import { Headline } from "@/components/listing/feature-header";
+import { homeUrl } from "@/config/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   await connection();
@@ -83,7 +84,7 @@ export default async function AboutPage() {
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1 text-xs text-stone">
             <li>
-              <Link href="/" className="hover:text-forest hover:underline">
+              <Link href={homeUrl} className="hover:text-forest hover:underline">
                 Home
               </Link>
             </li>

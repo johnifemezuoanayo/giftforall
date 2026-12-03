@@ -12,6 +12,7 @@ import { Carousel } from "@/components/ui/carousel";
 import { getCategories, getContent, getListingPages, getProducts, searchProducts, type SearchUnderstood } from "@/lib/api";
 import { getPageHref, getTopPicks } from "@/lib/catalog";
 import type { Interest, ListingPage, Product } from "@/types";
+import { homeUrl } from "@/config/site";
 
 const pillClass =
   "inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-gold/25 px-5 text-sm font-semibold text-forest transition-colors hover:bg-gold/50";
@@ -161,7 +162,7 @@ async function SearchContent({ searchParams }: { searchParams: PageProps<"/searc
     <nav aria-label="Breadcrumb">
       <ol className="flex flex-wrap items-center gap-1 text-xs text-stone">
         <li>
-          <Link href="/" className="hover:text-forest hover:underline">
+          <Link href={homeUrl} className="hover:text-forest hover:underline">
             Home
           </Link>
         </li>

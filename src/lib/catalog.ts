@@ -58,7 +58,7 @@ export function getTopPicks(products: Product[], count = 8) {
 }
 
 export function getArticle(articles: Article[], id: string) {
-  return articles.find((article) => article.id === id) ?? articles[0];
+  return articles.find((article) => article.id === id);
 }
 
 export async function getProduct(id: string) {

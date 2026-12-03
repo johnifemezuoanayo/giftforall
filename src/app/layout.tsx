@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { io } from "next/cache";
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { siteUrl } from "@/config/site";
 import { getCategories, getContent } from "@/lib/api";
 import { Providers } from "@/components/providers";
@@ -19,11 +20,12 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const logoFont = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  weight: "600",
-  style: ["normal", "italic"],
+const cooperBt = localFont({
+  src: [
+    { path: "../../public/fonts/CooperMdBT-Semibold.ttf", weight: "600" },
+    { path: "../../public/fonts/CooperBlkBT-Black.ttf", weight: "900" },
+  ],
+  variable: "--font-cooper",
   display: "swap",
 });
 
@@ -35,6 +37,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(siteUrl),
+    icons: {
+      icon: "/images/giftforall-logo-icon.png",
+    },
     title: {
       default: title,
       template: `%s | ${site.name}`,
@@ -56,12 +61,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#C0ED0B",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${logoFont.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${dmSans.variable} ${cooperBt.variable}`} data-scroll-behavior="smooth">
       <body className="flex min-h-screen flex-col">
         <Suspense fallback={<main className="grid min-h-screen place-items-center" aria-busy="true">Loading gifts...</main>}>
           <SiteLayout>{children}</SiteLayout>

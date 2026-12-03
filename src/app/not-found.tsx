@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/button-link";
+import { homeUrl } from "@/config/site";
 
 export default function NotFound() {
   return (
@@ -9,7 +10,7 @@ export default function NotFound() {
         The link may be old, or the gift may no longer be listed. There&apos;s plenty more to discover.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <ButtonLink href="/">Back to the homepage</ButtonLink>
+        <ButtonLink href={homeUrl}>Back to the homepage</ButtonLink>
         <ButtonLink href="/discover" variant="outline">
           Browse all gifts
         </ButtonLink>

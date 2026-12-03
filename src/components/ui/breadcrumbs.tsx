@@ -11,7 +11,7 @@ export function Breadcrumbs({ crumbs }: { crumbs: NavLink[] }) {
       "@type": "ListItem",
       position: index + 1,
       name: crumb.label,
-      item: `${siteUrl}${crumb.href === "/" ? "" : crumb.href}`,
+      item: /^https?:\/\//.test(crumb.href) ? crumb.href : crumb.href === "/" ? siteUrl : `${siteUrl}${crumb.href}`,
     })),
   };
 

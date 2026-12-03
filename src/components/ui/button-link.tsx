@@ -8,7 +8,7 @@ type ButtonLinkProps = {
 };
 
 const styles = {
-  dark: "bg-ink text-paper hover:bg-clay",
+  dark: "bg-brand text-ink hover:bg-brand-dark",
   outline: "border border-ink text-ink hover:bg-ink hover:text-paper",
   light: "bg-paper text-ink hover:bg-white",
 };

@@ -11,10 +11,53 @@ const SLIDE_TIME = 7000;
 
 const noSubscribe = () => () => {};
 
-const colors: Record<HeroSlide["color"], { panel: string; eyebrow: string; button: string }> = {
-  forest: { panel: "bg-forest", eyebrow: "text-gold", button: "text-forest" },
-  clay: { panel: "bg-clay-dark", eyebrow: "text-blush", button: "text-clay-dark" },
-  ink: { panel: "bg-ink", eyebrow: "text-gold", button: "text-ink" },
+const colors: Record<
+  HeroSlide["color"],
+  {
+    panel: string;
+    content: string;
+    eyebrow: string;
+    body: string;
+    primaryButton: string;
+    secondaryLink: string;
+    control: string;
+    indicatorTrack: string;
+    indicatorFill: string;
+  }
+> = {
+  forest: {
+    panel: "bg-brand",
+    content: "text-ink",
+    eyebrow: "text-forest",
+    body: "text-ink-soft",
+    primaryButton: "bg-forest text-white hover:bg-forest-dark",
+    secondaryLink: "text-ink underline decoration-ink/40 hover:decoration-ink",
+    control: "border-forest/60 text-forest hover:bg-forest/10",
+    indicatorTrack: "bg-forest/25 group-hover:bg-forest/45",
+    indicatorFill: "bg-forest",
+  },
+  clay: {
+    panel: "bg-brand-dark",
+    content: "text-ink",
+    eyebrow: "text-forest",
+    body: "text-ink-soft",
+    primaryButton: "bg-forest text-white hover:bg-forest-dark",
+    secondaryLink: "text-ink underline decoration-ink/40 hover:decoration-ink",
+    control: "border-forest/60 text-forest hover:bg-forest/10",
+    indicatorTrack: "bg-forest/25 group-hover:bg-forest/45",
+    indicatorFill: "bg-forest",
+  },
+  ink: {
+    panel: "bg-forest-dark",
+    content: "text-paper",
+    eyebrow: "text-brand",
+    body: "text-paper/85",
+    primaryButton: "bg-brand text-ink hover:bg-brand-dark",
+    secondaryLink: "text-paper underline decoration-paper/40 hover:decoration-paper",
+    control: "border-white/50 text-white hover:bg-white/15",
+    indicatorTrack: "bg-white/35 group-hover:bg-white/60",
+    indicatorFill: "bg-brand",
+  },
 };
 
 export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
@@ -28,6 +71,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const isLoaded = useSyncExternalStore(noSubscribe, () => true, () => false);
 
   const hasMany = slides.length > 1;
+  const activeColors = slides[current] ? colors[slides[current].color] : colors.forest;
   // People who ask for less motion get no auto-play, only the manual controls.
   const playing = isLoaded && hasMany && !pausedByUser && !hovering && !focused && !reduceMotion;
 
@@ -103,7 +147,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
 
               <div className="container-page relative">
                 <div
-                  className={`pt-12 text-paper sm:pt-16 lg:flex lg:min-h-[600px] lg:w-[42%] lg:items-center lg:py-20 lg:pr-10 xl:min-h-[640px] xl:pl-[5%] ${
+                  className={`pt-12 ${color.content} sm:pt-16 lg:flex lg:min-h-[600px] lg:w-[42%] lg:items-center lg:py-20 lg:pr-10 xl:min-h-[640px] ${
                     hasMany ? "pb-24" : "pb-12 sm:pb-16"
                   }`}
                 >
@@ -123,18 +167,18 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                         {slide.titleBottom}
                       </span>
                     </Heading>
-                    <p className="mt-5 max-w-sm text-base leading-relaxed text-paper/85">{slide.text}</p>
+                    <p className={`mt-5 max-w-sm text-base leading-relaxed ${color.body}`}>{slide.text}</p>
                     <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                       <Link
                         href={slide.primaryLink.href}
-                        className={`inline-flex h-12 items-center rounded bg-white px-5 text-[15px] font-semibold transition-colors hover:bg-cream active:scale-[0.98] ${color.button}`}
+                        className={`inline-flex h-12 items-center rounded px-5 text-[15px] font-semibold transition-colors active:scale-[0.98] ${color.primaryButton}`}
                       >
                         {slide.primaryLink.label}
                       </Link>
                       {slide.secondaryLink && (
                         <Link
                           href={slide.secondaryLink.href}
-                          className="text-[15px] font-medium text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-paper"
+                          className={`text-[15px] font-medium underline underline-offset-4 ${color.secondaryLink}`}
                         >
                           {slide.secondaryLink.label}
                         </Link>
@@ -151,11 +195,11 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       {hasMany && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
           <div className="container-page">
-            <div className="pointer-events-auto flex w-fit items-center gap-3 pb-7 lg:pb-10 xl:ml-[2.1%]">
+            <div className="pointer-events-auto flex w-fit items-center gap-3 pb-7 lg:pb-10">
               <button
                 type="button"
                 onClick={() => goTo(current - 1)}
-                className="grid size-9 place-items-center rounded-full border border-white/50 text-white transition-colors hover:bg-white/15"
+                className={`grid size-9 place-items-center rounded-full border transition-colors ${activeColors.control}`}
                 aria-label="Previous slide"
               >
                 <ChevronLeft className="size-4" aria-hidden />
@@ -174,14 +218,14 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                       className="group grid h-6 place-items-center"
                     >
                       <span
-                        className={`relative block h-1.5 overflow-hidden rounded-full bg-white/35 transition-all duration-300 group-hover:bg-white/60 ${
+                        className={`relative block h-1.5 overflow-hidden rounded-full transition-all duration-300 ${activeColors.indicatorTrack} ${
                           active ? "w-10" : "w-4"
                         }`}
                       >
                         {active && (
                           <motion.span
                             key={`${current}-${playing}`}
-                            className="absolute inset-y-0 left-0 rounded-full bg-white"
+                            className={`absolute inset-y-0 left-0 rounded-full ${activeColors.indicatorFill}`}
                             initial={{ width: playing ? "0%" : "100%" }}
                             animate={{ width: "100%" }}
                             transition={{ duration: playing ? SLIDE_TIME / 1000 : 0, ease: "linear" }}
@@ -196,7 +240,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
               <button
                 type="button"
                 onClick={() => goTo(current + 1)}
-                className="grid size-9 place-items-center rounded-full border border-white/50 text-white transition-colors hover:bg-white/15"
+                className={`grid size-9 place-items-center rounded-full border transition-colors ${activeColors.control}`}
                 aria-label="Next slide"
               >
                 <ChevronRight className="size-4" aria-hidden />
@@ -206,7 +250,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 <button
                   type="button"
                   onClick={() => setPausedByUser((value) => !value)}
-                  className="ml-1 grid size-9 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+                  className={`ml-1 grid size-9 place-items-center rounded-full transition-colors ${activeColors.control}`}
                   aria-label={pausedByUser ? "Play slideshow" : "Pause slideshow"}
                 >
                   {pausedByUser ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}

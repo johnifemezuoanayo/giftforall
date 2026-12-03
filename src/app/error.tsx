@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { homeUrl } from "@/config/site";
 
 export default function ErrorPage({ error, retry }: { error: unknown; retry: () => void }) {
   useEffect(() => {
@@ -22,7 +23,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
           Try again
         </button>
         <Link
-          href="/"
+          href={homeUrl}
           className="inline-flex h-12 items-center rounded-full border-2 border-forest px-6 text-sm font-semibold text-forest transition-colors hover:bg-forest hover:text-white"
         >
           Back to the homepage

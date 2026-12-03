@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { getCatalog, getPageHref, getProductsForListing } from "@/lib/catalog";
 import type { ListingSection } from "@/types";
+import { homeUrl } from "@/config/site";
 
 type SectionIndexProps = {
   section: ListingSection;
@@ -22,7 +23,7 @@ export async function SectionIndex({ section, title, intro }: SectionIndexProps)
     <div className="container-page pb-20 pt-4 md:pb-28 md:pt-6">
       <Breadcrumbs
         crumbs={[
-          { label: "Home", href: "/" },
+          { label: "Home", href: homeUrl },
           { label: sections[section].parent.label, href: sections[section].parent.href },
         ]}
       />

@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { siteUrl } from "@/config/site";
-import { GiftIcon } from "@/components/icons/promise-icons";
-import { ProductCard } from "@/components/product/product-card";
-import { Carousel } from "@/components/ui/carousel";
+import { homeUrl, siteUrl } from "@/config/site";
 import {
   getArticle,
   getCatalog,
   getInterestsForListing,
   getPageHref,
   getProductsForListing,
-  getTopPicks,
 } from "@/lib/catalog";
 import type { ListingPage } from "@/types";
 import { FeatureHeader } from "./feature-header";
@@ -35,20 +31,18 @@ export function getListingMetadata(page: ListingPage): Metadata {
 
 export async function ListingView({ page }: { page: ListingPage }) {
   const catalog = await getCatalog();
-  const { sections, similarCategories, articles } = catalog.content;
+  const { sections, articles } = catalog.content;
   const section = sections[page.section];
   const pageHref = getPageHref(page, sections);
   const products = getProductsForListing(page, catalog.products);
   const pageInterests = getInterestsForListing(page, products, catalog.categories);
-  const topPicks = getTopPicks(products);
   const guide = getArticle(articles, page.guideId);
   const relatedPages = page.related
     .map((slug) => catalog.pages.find((item) => item.section === page.section && item.slug === slug))
     .filter((item) => item !== undefined);
   const isSectionHome = page.slug === "";
-  const similar = similarCategories.filter((item) => item.href !== pageHref).slice(0, 5);
 
-  const crumbs = [{ label: "Home", href: "/" }, ...(isSectionHome ? [] : [section.parent]), { label: page.title, href: pageHref }];
+  const crumbs = [{ label: "Home", href: homeUrl }, ...(isSectionHome ? [] : [section.parent]), { label: page.title, href: pageHref }];
 
   const breadcrumbData = {
     "@context": "https://schema.org",
@@ -57,7 +51,7 @@ export async function ListingView({ page }: { page: ListingPage }) {
       "@type": "ListItem",
       position: index + 1,
       name: crumb.label,
-      item: `${siteUrl}${crumb.href === "/" ? "" : crumb.href}`,
+      item: /^https?:\/\//.test(crumb.href) ? crumb.href : crumb.href === "/" ? siteUrl : `${siteUrl}${crumb.href}`,
     })),
   };
 
@@ -116,18 +110,6 @@ export async function ListingView({ page }: { page: ListingPage }) {
             </section>
           )}
 
-          <section aria-labelledby="top-picks-title" className="pt-14 md:pt-16">
-            <h2 id="top-picks-title" className="mb-6 text-center text-xl font-semibold text-forest md:text-2xl">
-              {page.picksTitle ?? `most-loved ${page.title}`}
-            </h2>
-            <Carousel label={page.picksTitle ?? `Most-loved ${page.title}`}>
-              {topPicks.map((product) => (
-                <div key={product.id} className="w-[64vw] shrink-0 snap-start sm:w-[40vw] md:w-[30vw] lg:w-[22vw] xl:w-[260px]">
-                  <ProductCard product={product} sizes="(min-width: 1280px) 260px, (min-width: 768px) 30vw, 64vw" />
-                </div>
-              ))}
-            </Carousel>
-          </section>
         </ListingShop>
       </div>
 
@@ -158,54 +140,6 @@ export async function ListingView({ page }: { page: ListingPage }) {
         </div>
       </section>
 
-      <section aria-labelledby="similar-title" className="container-page mt-16 text-center md:mt-20">
-        <h2 id="similar-title" className="text-xl font-semibold text-forest md:text-2xl">
-          similar categories
-        </h2>
-        <ul className="no-scrollbar -mx-5 mt-5 flex gap-3 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:justify-center md:px-0">
-          {similar.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className={pillClass}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="find-gift-title" className="container-page mb-20 mt-16 md:mb-28 md:mt-20">
-        <div className="flex flex-col items-center rounded-3xl bg-mint px-6 py-12 text-center md:py-16">
-          <span className="grid size-20 place-items-center rounded-full bg-white">
-            <GiftIcon className="size-12 text-forest" />
-          </span>
-          <h2 id="find-gift-title" className="mt-5 font-display text-3xl text-forest md:text-5xl">
-            find a gift they&apos;ll love
-          </h2>
-          <p className="mt-3 max-w-md text-ink-soft">
-            Not sure where to start? Pick a budget or let our gift finder do the thinking.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/gift-finder"
-              className="inline-flex h-12 items-center rounded-full bg-forest px-7 text-sm font-semibold text-white transition-colors hover:bg-forest-dark"
-            >
-              try the gift finder
-            </Link>
-            <Link
-              href="/discover/under-25"
-              className="inline-flex h-12 items-center rounded-full border-2 border-forest px-6 text-sm font-semibold text-forest transition-colors hover:bg-forest hover:text-white"
-            >
-              under $25
-            </Link>
-            <Link
-              href="/discover/under-50"
-              className="inline-flex h-12 items-center rounded-full border-2 border-forest px-6 text-sm font-semibold text-forest transition-colors hover:bg-forest hover:text-white"
-            >
-              under $50
-            </Link>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

@@ -5,7 +5,7 @@ import {
   ShieldCheck,
   Store,
 } from "lucide-react";
-import { siteUrl } from "@/config/site";
+import { homeUrl, siteUrl } from "@/config/site";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Carousel } from "@/components/ui/carousel";
 import {
@@ -48,7 +48,7 @@ export async function ProductView({ product }: { product: Product }) {
     .filter((category) => category !== undefined);
 
   const crumbs = [
-    { label: "Home", href: "/" },
+    { label: "Home", href: homeUrl },
     { label: "All gifts", href: sections.discover.basePath },
     { label: product.name, href: getProductHref(product) },
   ];

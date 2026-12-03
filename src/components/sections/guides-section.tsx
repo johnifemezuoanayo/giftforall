@@ -4,8 +4,9 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import type { Article } from "@/types";
 
 export function GuidesSection({ articles }: { articles: Article[] }) {
-  const [feature, second, ...others] = articles.slice(0, 4);
+  const [feature, second, third] = articles.slice(0, 3);
   if (!feature || !second) return null;
+  const displayStories = third ? [second, feature, third] : [feature, second];
 
   return (
     <section aria-labelledby="guides-title" className="py-20 md:py-28">
@@ -19,24 +20,32 @@ export function GuidesSection({ articles }: { articles: Article[] }) {
           />
         </Reveal>
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="lg:col-span-7">
-            <ArticleCard article={feature} variant="feature" />
-          </Reveal>
-
-          <div className="flex flex-col gap-10 lg:col-span-5 lg:border-l lg:border-line lg:pl-10">
-            <Reveal delay={0.08}>
-              <ArticleCard article={second} />
-            </Reveal>
-            <div className="flex flex-col gap-6 border-t border-line pt-8">
-              {others.map((article, index) => (
-                <Reveal key={article.id} delay={0.12 + index * 0.06}>
-                  <ArticleCard article={article} variant="compact" />
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
+        <ul
+          className={`grid gap-8 ${
+            third ? "md:grid-cols-[1fr_1.15fr_1fr] md:gap-6 lg:gap-10" : "sm:grid-cols-2"
+          }`}
+        >
+          {displayStories.map((article, index) => (
+            <li
+              key={article.id}
+              className={
+                third
+                  ? index === 0
+                    ? "md:pr-6"
+                    : index === 1
+                      ? "border-t border-dotted border-stone/50 pt-8 md:border-l md:border-t-0 md:px-6 md:pt-0"
+                      : "border-t border-dotted border-stone/50 pt-8 md:border-l md:border-t-0 md:pl-6 md:pt-0"
+                  : index === 1
+                    ? "border-t border-dotted border-stone/50 pt-8 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0"
+                    : ""
+              }
+            >
+              <Reveal delay={index * 0.06}>
+                <ArticleCard article={article} variant={third && index === 1 ? "title-only" : "title-only-short"} />
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
