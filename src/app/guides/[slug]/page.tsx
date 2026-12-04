@@ -68,7 +68,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">{guide.intro}</p>
         </header>
 
-        <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-[1.75rem] bg-sand">
+        <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-sm bg-sand">
           <Image
             src={guide.image.src}
             alt={guide.image.alt}
@@ -81,7 +81,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
         </div>
 
         {guide.body && guide.body.length > 0 && (
-          <div className="mx-auto mt-10 max-w-2xl space-y-5 text-[1.08rem] leading-[1.85] text-ink-soft md:mt-14">
+          <div className="mx-auto mt-10 max-w-2xl space-y-5 text-[1.08rem] leading-[1.55] text-ink-soft md:mt-14">
             {guide.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -89,19 +89,23 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
         )}
 
         <section aria-labelledby="picks-title" className="mt-14 md:mt-20">
-          <h2 id="picks-title" className="text-center text-xl font-semibold text-forest md:text-2xl">
+          <h2 id="picks-title" className="text-center font-display text-3xl capitalize text-forest md:text-4xl">
             our picks
           </h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-ink-soft">
+            A considered shortlist of things we think are worth bringing home.
+          </p>
           <p className="mt-2 text-center text-xs text-stone">
             We may earn a commission when you buy through links on this page.
           </p>
-          <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mx-auto mt-9 max-w-2xl divide-y divide-line border-y border-line">
             {products.map((product) => (
-              <li key={product.id}>
+              <li key={product.id} className="py-8 first:pt-8 last:pb-8 md:py-10">
                 <ProductCard
                   product={product}
                   showDetails
-                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+                  layout="editorial"
+                  sizes="(min-width: 768px) 40vw, 92vw"
                 />
               </li>
             ))}
@@ -111,7 +115,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
 
       {otherGuides.length > 0 && (
         <section aria-labelledby="more-guides-title" className="mt-20 border-t border-line pt-12 md:mt-28">
-          <h2 id="more-guides-title" className="text-center text-xl font-semibold text-forest md:text-2xl">
+          <h2 id="more-guides-title" className="capitalize text-center text-xl font-semibold text-forest md:text-2xl">
             more gift guides
           </h2>
           <ul className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-3">

@@ -23,7 +23,7 @@ function Meta({ article }: { article: Article }) {
     <p className="eyebrow flex items-center gap-2 text-clay">
       {article.label}
       <span className="size-1 rounded-full bg-stone/50" aria-hidden />
-      <span className="font-medium normal-case tracking-normal text-stone">{article.readTime}</span>
+      <span className="font-medium normal-case tracking-normal  text-stone">{article.readTime}</span>
     </p>
   );
 }

@@ -15,6 +15,7 @@ import type { Product } from "@/types";
 type ProductCardProps = {
   product: Product;
   sizes?: string;
+  layout?: "grid" | "editorial";
   // Show the longer write-up and interest tags. Used on product grids.
   showDetails?: boolean;
 };
@@ -22,6 +23,7 @@ type ProductCardProps = {
 export function ProductCard({
   product,
   sizes = "(min-width: 1280px) 300px, (min-width: 768px) 34vw, 72vw",
+  layout = "grid",
   showDetails = false,
 }: ProductCardProps) {
   const { isSaved, toggleSaved, isReady } = useSaved();
@@ -73,9 +75,15 @@ export function ProductCard({
     : [];
 
   return (
-    <article className="group @container flex h-full flex-col">
+    <article
+      className={`group @container flex h-full flex-col ${
+        layout === "editorial" ? "md:grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-stretch md:gap-8" : ""
+      }`}
+    >
       <div
-        className="relative aspect-[4/3] overflow-hidden bg-sand"
+        className={`relative aspect-[4/3] overflow-hidden bg-sand ${
+          layout === "editorial" ? "md:aspect-auto md:min-h-80" : ""
+        }`}
         onMouseEnter={() => hasExtra && switchMedia(true, true)}
         onMouseLeave={() => hasExtra && switchMedia(false, true)}
       >
@@ -144,7 +152,7 @@ export function ProductCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col pt-3 @[14rem]:pt-4">
+      <div className={`flex flex-1 flex-col pt-3 @[14rem]:pt-4 ${layout === "editorial" ? "md:py-2" : ""}`}>
         <h3
           className={`font-product font-semibold leading-snug ${showDetails ? "text-lg @[22rem]:text-xl" : "text-[0.95rem] @[14rem]:text-[1.05rem]"}`}
         >
