@@ -100,7 +100,7 @@ export function ArticleCard({ article, variant = "standard" }: ArticleCardProps)
         >
           {article.title}
         </h3>
-        <p className="mt-3 leading-relaxed text-stone">{article.intro}</p>
+        {!isFeature && <p className="mt-3 leading-relaxed text-stone">{article.intro}</p>}
         <ReadLink article={article} />
       </div>
     </Link>
