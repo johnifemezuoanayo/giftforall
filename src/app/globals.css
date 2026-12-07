@@ -25,6 +25,7 @@
   --font-sans: var(--font-barlow-semi-condensed), system-ui, sans-serif;
   --font-logo: var(--font-barlow-semi-condensed), system-ui, sans-serif;
   --font-product: var(--font-barlow-semi-condensed), system-ui, sans-serif;
+  --font-editorial: var(--font-lora), Georgia, serif;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }

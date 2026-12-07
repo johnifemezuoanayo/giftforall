@@ -94,7 +94,7 @@ export function ArticleCard({ article, variant = "standard" }: ArticleCardProps)
       <div className={isFeature ? "mt-6 max-w-2xl" : "mt-5"}>
         <Meta article={article} />
         <h3
-          className={`mt-3 font-display leading-[1.15] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 ${
+          className={`mt-3 ${isFeature ? "font-editorial font-semibold" : "font-display"} leading-[1.15] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 ${
             isFeature ? "text-[1.75rem] md:text-4xl" : "text-2xl"
           }`}
         >

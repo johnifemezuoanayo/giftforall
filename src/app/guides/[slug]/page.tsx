@@ -46,7 +46,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
   };
 
   return (
-    <div className="container-page pb-20 pt-4 md:pb-28 md:pt-6">
+    <div className="container-page pb-16 pt-4 md:pb-20 md:pt-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleData).replace(/</g, "\\u003c") }}
@@ -60,7 +60,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
       />
 
       <article>
-        <header className="mx-auto mt-10 max-w-3xl text-center md:mt-14">
+        <header className="mx-auto mt-8 max-w-3xl text-center md:mt-10">
           <p className="eyebrow text-clay">
             {guide.label} · {guide.readTime}
           </p>
@@ -68,7 +68,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">{guide.intro}</p>
         </header>
 
-        <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-sm bg-sand">
+        <div className="relative mx-auto mt-8 aspect-[16/9] max-w-5xl overflow-hidden rounded-sm bg-sand">
           <Image
             src={guide.image.src}
             alt={guide.image.alt}
@@ -81,14 +81,14 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
         </div>
 
         {guide.body && guide.body.length > 0 && (
-          <div className="mx-auto mt-10 max-w-2xl space-y-5 text-[1.08rem] leading-[1.55] text-ink-soft md:mt-14">
+          <div className="font-editorial mx-auto mt-8 max-w-2xl space-y-4 text-[1.08rem] leading-[1.45] text-ink-soft md:mt-10">
             {guide.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
         )}
 
-        <section aria-labelledby="picks-title" className="mt-14 md:mt-20">
+        <section aria-labelledby="picks-title" className="mt-12 md:mt-16">
           <h2 id="picks-title" className="text-center font-display text-3xl capitalize text-forest md:text-4xl">
             our picks
           </h2>
@@ -100,7 +100,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           </p>
           <ul className="mx-auto mt-9 max-w-2xl divide-y divide-line border-y border-line">
             {products.map((product) => (
-              <li key={product.id} className="py-8 first:pt-8 last:pb-8 md:py-10">
+              <li key={product.id} className="py-6 first:pt-6 last:pb-6 md:py-8">
                 <ProductCard
                   product={product}
                   showDetails
@@ -114,7 +114,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
       </article>
 
       {otherGuides.length > 0 && (
-        <section aria-labelledby="more-guides-title" className="mt-20 border-t border-line pt-12 md:mt-28">
+        <section aria-labelledby="more-guides-title" className="mt-16 border-t border-line pt-8 md:mt-20 md:pt-10">
           <h2 id="more-guides-title" className="capitalize text-center text-xl font-semibold text-forest md:text-2xl">
             more gift guides
           </h2>

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { io } from "next/cache";
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
-import { Barlow_Semi_Condensed } from "next/font/google";
+import { Barlow_Semi_Condensed, Lora } from "next/font/google";
 import { siteUrl } from "@/config/site";
 import { getCategories, getContent } from "@/lib/api";
 import { Providers } from "@/components/providers";
@@ -16,6 +16,13 @@ import "./globals.css";
 const barlowSemiCondensed = Barlow_Semi_Condensed({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   variable: "--font-barlow-semi-condensed",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const lora = Lora({
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-lora",
   subsets: ["latin"],
   display: "swap",
 });
@@ -57,7 +64,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={barlowSemiCondensed.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={`${barlowSemiCondensed.variable} ${lora.variable}`} data-scroll-behavior="smooth">
       <body className="flex min-h-screen flex-col">
         <Suspense fallback={<main className="grid min-h-screen place-items-center" aria-busy="true">Loading gifts...</main>}>
           <SiteLayout>{children}</SiteLayout>
