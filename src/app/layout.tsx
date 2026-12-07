@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { io } from "next/cache";
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
-import { DM_Sans } from "next/font/google";
-import localFont from "next/font/local";
+import { Barlow_Semi_Condensed } from "next/font/google";
 import { siteUrl } from "@/config/site";
 import { getCategories, getContent } from "@/lib/api";
 import { Providers } from "@/components/providers";
@@ -14,18 +13,10 @@ import { SavedDrawer } from "@/components/saved/saved-drawer";
 import { SavedToast } from "@/components/saved/saved-toast";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const barlowSemiCondensed = Barlow_Semi_Condensed({
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-barlow-semi-condensed",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const cooperBt = localFont({
-  src: [
-    { path: "../../public/fonts/CooperMdBT-Semibold.ttf", weight: "600" },
-    { path: "../../public/fonts/CooperBlkBT-Black.ttf", weight: "900" },
-  ],
-  variable: "--font-cooper",
   display: "swap",
 });
 
@@ -66,7 +57,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${cooperBt.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={barlowSemiCondensed.variable} data-scroll-behavior="smooth">
       <body className="flex min-h-screen flex-col">
         <Suspense fallback={<main className="grid min-h-screen place-items-center" aria-busy="true">Loading gifts...</main>}>
           <SiteLayout>{children}</SiteLayout>

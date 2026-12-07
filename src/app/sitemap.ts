@@ -23,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const paths = [
     ...fixedPages,
-    ...catalog.pages.map((page) => getPageHref(page, sections)),
+    ...catalog.pages.filter((page) => page.section !== "guides").map((page) => getPageHref(page, sections)),
     ...articles.map((article) => article.href),
     ...catalog.products.map((product) => getProductHref(product)),
   ];

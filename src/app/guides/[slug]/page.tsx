@@ -6,8 +6,8 @@ import { ArticleCard } from "@/components/cards/article-card";
 import { ProductCard } from "@/components/product/product-card";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { homeUrl, siteUrl } from "@/config/site";
-import { getContent, getProducts } from "@/lib/api";
-import { getGuide, getProductsForGuide } from "@/lib/catalog";
+import { getProducts } from "@/lib/api";
+import { getContentWithGuides, getGuide, getProductsForGuide } from "@/lib/catalog";
 
 export async function generateMetadata({ params }: PageProps<"/guides/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -31,7 +31,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
   const guide = await getGuide(slug);
   if (!guide) notFound();
 
-  const [{ articles, site }, allProducts] = await Promise.all([getContent(), getProducts()]);
+  const [{ articles, site }, allProducts] = await Promise.all([getContentWithGuides(), getProducts()]);
   const products = getProductsForGuide(guide, allProducts);
   const otherGuides = articles.filter((article) => article.id !== guide.id).slice(0, 3);
 

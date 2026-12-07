@@ -161,11 +161,9 @@ export function ProductCard({
           </Link>
         </h3>
 
-        {showDetails && product.details ? (
-          <p className="mt-2 text-sm leading-snug text-ink-soft">{product.details}</p>
-        ) : (
-          <p className="mt-1.5 line-clamp-4 text-sm leading-snug text-stone">{product.description}</p>
-        )}
+        <p className={`line-clamp-6 text-sm leading-snug ${showDetails ? "mt-2 text-ink-soft" : "mt-1.5 text-stone"}`}>
+          {product.description}
+        </p>
 
         {tags.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Good for">

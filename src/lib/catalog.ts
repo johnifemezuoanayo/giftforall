@@ -4,12 +4,12 @@ import type { Article, Interest, ListingPage, ListingSection, Product, SectionIn
 
 export async function getListingPage(section: ListingSection, slug: string) {
   const pages = await getListingPages();
-  return pages.find((page) => page.section === section && page.slug === slug);
+  return pages.find((page): page is ListingPage & { section: ListingSection } => page.section === section && page.slug === slug);
 }
 
 export async function getSectionPages(section: ListingSection) {
   const pages = await getListingPages();
-  return pages.filter((page) => page.section === section);
+  return pages.filter((page): page is ListingPage & { section: ListingSection } => page.section === section);
 }
 
 // Everything a listing page needs, loaded together.
@@ -20,12 +20,39 @@ export async function getCatalog() {
     getCategories(),
     getContent(),
   ]);
-  return { products, pages, categories, content };
+  return { products, pages, categories, content: { ...content, articles: mergeGuidePages(content.articles, pages) } };
 }
 
 export function getPageHref(page: ListingPage, sections: Record<ListingSection, SectionInfo>) {
+  if (page.section === "guides") return `/guides/${page.slug}`;
   const base = sections[page.section].basePath;
   return page.slug ? `${base}/${page.slug}` : base;
+}
+
+function mergeGuidePages(articles: Article[], pages: ListingPage[]) {
+  const existingHrefs = new Set(articles.map((article) => article.href));
+  const guideArticles = pages
+    .filter((page) => page.section === "guides" && page.slug && !existingHrefs.has(`/guides/${page.slug}`))
+    .map(
+      (page): Article => ({
+        id: page.slug,
+        label: page.label,
+        title: page.title,
+        intro: page.tagline,
+        href: `/guides/${page.slug}`,
+        readTime: page.readTime || "3 min read",
+        image: page.feature.image,
+        body: page.body,
+        rule: page.rule,
+        manualProductOrder: true,
+      }),
+    );
+  return [...articles, ...guideArticles];
+}
+
+export async function getContentWithGuides() {
+  const [content, pages] = await Promise.all([getContent(), getListingPages()]);
+  return { ...content, articles: mergeGuidePages(content.articles, pages) };
 }
 
 export function getProductsForListing(page: ListingPage, allProducts: Product[]): Product[] {
@@ -83,13 +110,18 @@ export function getGiftPagesForProduct(product: Product, pages: ListingPage[], c
 }
 
 export async function getGuide(slug: string) {
-  const content = await getContent();
+  const content = await getContentWithGuides();
   return content.articles.find((article) => article.href === `/guides/${slug}`);
 }
 
 export function getProductsForGuide(article: Article, allProducts: Product[], count = 12) {
   const rule = article.rule;
   if (!rule) return getTopPicks(allProducts, count);
+  if (article.manualProductOrder && rule.ids?.length) {
+    return rule.ids
+      .map((id) => allProducts.find((product) => product.id === id))
+      .filter((product): product is Product => product !== undefined && productMatchesRule(product, rule));
+  }
   return getTopPicks(
     allProducts.filter((product) => productMatchesRule(product, rule)),
     count,

@@ -9,7 +9,7 @@ import {
   getPageHref,
   getProductsForListing,
 } from "@/lib/catalog";
-import type { ListingPage } from "@/types";
+import type { ListingPage, ListingSection } from "@/types";
 import { FeatureHeader } from "./feature-header";
 import { ListingShop } from "./listing-shop";
 
@@ -29,7 +29,7 @@ export function getListingMetadata(page: ListingPage): Metadata {
   };
 }
 
-export async function ListingView({ page }: { page: ListingPage }) {
+export async function ListingView({ page }: { page: ListingPage & { section: ListingSection } }) {
   const catalog = await getCatalog();
   const { sections, articles } = catalog.content;
   const section = sections[page.section];

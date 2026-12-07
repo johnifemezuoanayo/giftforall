@@ -36,7 +36,7 @@ export type Product = {
   affiliateUrl: string;
   clicks: number;
   badge?: string;
-  // Longer write-up shown on product grids.
+  // Longer write-up shown on the product detail page; cards use the short description above.
   details?: string;
   // Shown when someone hovers over the product photo.
   altImage?: Photo;
@@ -60,6 +60,7 @@ export type RecipientFeature = {
 };
 
 export type ListingSection = "gifts" | "occasions" | "discover" | "unique-finds";
+export type PageSection = ListingSection | "guides";
 
 // Decides which products a listing page shows. Every rule that is set must match.
 export type ProductRule = {
@@ -72,7 +73,7 @@ export type ProductRule = {
 };
 
 export type ListingPage = {
-  section: ListingSection;
+  section: PageSection;
   // Empty slug means the main page of the section, for example /discover.
   slug: string;
   label: string;
@@ -83,6 +84,8 @@ export type ListingPage = {
   interests: InterestId[];
   related: string[];
   guideId: string;
+  body?: string[];
+  readTime?: string;
   feature: RecipientFeature;
   metaTitle?: string;
   gridTitle?: string;
@@ -125,6 +128,7 @@ export type Article = {
   body?: string[];
   // Decides which products the guide lists.
   rule?: ProductRule;
+  manualProductOrder?: boolean;
 };
 
 export type DiscoveryVideo = {

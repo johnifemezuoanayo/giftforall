@@ -8,11 +8,12 @@ import { OccasionsSection } from "@/components/sections/occasions-section";
 import { GuidesSection } from "@/components/sections/guides-section";
 import { VideoSection } from "@/components/sections/video-section";
 import { NewsletterSection } from "@/components/sections/newsletter-section";
-import { getContent, getProducts } from "@/lib/api";
+import { getProducts } from "@/lib/api";
+import { getContentWithGuides } from "@/lib/catalog";
 
 export default async function HomePage() {
   await io();
-  const [content, products] = await Promise.all([getContent(), getProducts()]);
+  const [content, products] = await Promise.all([getContentWithGuides(), getProducts()]);
   const trendingProducts = products.filter((product) => product.trending);
 
   return (

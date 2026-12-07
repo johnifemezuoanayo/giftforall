@@ -2,7 +2,7 @@ import { io } from "next/cache";
 import type { Metadata } from "next";
 import { ArticleCard } from "@/components/cards/article-card";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { getContent } from "@/lib/api";
+import { getContentWithGuides } from "@/lib/catalog";
 import { homeUrl } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function GuidesPage() {
   await io();
-  const { articles } = await getContent();
+  const { articles } = await getContentWithGuides();
 
   return (
     <div className="container-page pb-20 pt-4 md:pb-28 md:pt-6">
