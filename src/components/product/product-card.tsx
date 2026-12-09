@@ -3,10 +3,9 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Heart, Images, LoaderCircle, Pause, Play } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
+import { Bookmark, Images, Link2, LoaderCircle, Pause, Play } from "lucide-react";
 import { useSaved } from "@/context/saved-context";
-import { useSiteData } from "@/context/site-data-context";
 import { getProductHref } from "@/lib/links";
 import { formatPrice } from "@/lib/format";
 import { getRetailerName } from "@/lib/retailers";
@@ -15,19 +14,13 @@ import type { Product } from "@/types";
 type ProductCardProps = {
   product: Product;
   sizes?: string;
-  layout?: "grid" | "editorial";
-  // Show the longer write-up and interest tags. Used on product grids.
-  showDetails?: boolean;
 };
 
 export function ProductCard({
   product,
   sizes = "(min-width: 1280px) 300px, (min-width: 768px) 34vw, 72vw",
-  layout = "grid",
-  showDetails = false,
 }: ProductCardProps) {
   const { isSaved, toggleSaved, isReady } = useSaved();
-  const { categories } = useSiteData();
   const reduceMotion = useReducedMotion();
   const [showExtra, setShowExtra] = useState(false);
   const [videoLoading, setVideoLoading] = useState(false);
@@ -67,23 +60,10 @@ export function ProductCard({
       ? `Show main photo of ${product.name}`
       : `Show another photo of ${product.name}`;
 
-  const tags = showDetails
-    ? product.interests
-        .slice(0, 2)
-        .map((id) => categories.find((category) => category.id === id)?.label)
-        .filter((label) => label !== undefined)
-    : [];
-
   return (
-    <article
-      className={`group @container flex h-full flex-col ${
-        layout === "editorial" ? "md:grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-stretch md:gap-8" : ""
-      }`}
-    >
+    <article className="group @container flex h-full flex-col overflow-hidden border border-ink bg-white @lg:grid @lg:grid-cols-2 @lg:items-stretch">
       <div
-        className={`relative aspect-[4/3] overflow-hidden bg-sand ${
-          layout === "editorial" ? "md:aspect-auto md:min-h-80" : ""
-        }`}
+        className="relative aspect-[4/3] overflow-hidden bg-white @lg:aspect-auto @lg:min-h-80"
         onMouseEnter={() => hasExtra && switchMedia(true, true)}
         onMouseLeave={() => hasExtra && switchMedia(false, true)}
       >
@@ -94,7 +74,7 @@ export function ProductCard({
             fill
             sizes={sizes}
             quality={70}
-            className={`object-cover transition-transform duration-700 ease-soft ${hasExtra ? "" : "group-hover:scale-[1.06]"}`}
+            className={`object-contain p-8 transition-transform duration-700 ease-soft ${hasExtra ? "" : "group-hover:scale-[1.06]"}`}
           />
           {product.altImage && (
             <Image
@@ -104,7 +84,7 @@ export function ProductCard({
               sizes={sizes}
               quality={70}
               onLoad={() => setAltReady(true)}
-              className={`object-cover transition-opacity duration-500 ease-soft ${showExtra && altReady ? "opacity-100" : "opacity-0"}`}
+              className={`object-contain p-8 transition-opacity duration-500 ease-soft ${showExtra && altReady ? "opacity-100" : "opacity-0"}`}
             />
           )}
           {product.video && (
@@ -117,13 +97,13 @@ export function ProductCard({
               preload="none"
               poster={`${product.image.src}?w=640&q=70&auto=format`}
               onPlaying={() => setVideoLoading(false)}
-              className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${showExtra ? "opacity-100" : "opacity-0"}`}
+              className={`absolute inset-0 size-full object-contain p-8 transition-opacity duration-500 ${showExtra ? "opacity-100" : "opacity-0"}`}
             />
           )}
         </Link>
 
         {product.badge && (
-          <span className="absolute left-2.5 top-2.5 bg-paper px-2 py-1 text-[10px] font-semibold uppercase tracking-wider @[14rem]:left-3 @[14rem]:top-3 @[14rem]:px-2.5 @[14rem]:text-[11px]">
+          <span className="absolute left-2.5 top-2.5 border border-line bg-paper px-2 py-1 text-[10px] font-semibold uppercase tracking-wider @[14rem]:left-3 @[14rem]:top-3 @[14rem]:px-2.5 @[14rem]:text-[11px]">
             {product.badge}
           </span>
         )}
@@ -152,68 +132,57 @@ export function ProductCard({
         )}
       </div>
 
-      <div className={`flex flex-1 flex-col pt-3 @[14rem]:pt-4 ${layout === "editorial" ? "md:py-2" : ""}`}>
-        <h3
-          className={`font-product font-semibold leading-snug ${showDetails ? "text-lg @[22rem]:text-xl" : "text-[0.95rem] @[14rem]:text-[1.05rem]"}`}
-        >
-          <Link href={getProductHref(product)} className="underline-offset-4 hover:underline">
-            {product.name}
-          </Link>
-        </h3>
+      <div className="flex flex-1 flex-col p-4 @[14rem]:p-5 @lg:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <h3
+            className="font-product text-lg font-semibold leading-snug @[22rem]:text-xl"
+          >
+            <Link href={getProductHref(product)} className="underline underline-offset-2">
+              {product.name}
+            </Link>
+          </h3>
 
-        <p className={`line-clamp-6 text-sm leading-snug ${showDetails ? "mt-2 text-ink-soft" : "mt-1.5 text-stone"}`}>
-          {product.description}
-        </p>
-
-        {tags.length > 0 && (
-          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Good for">
-            {tags.map((tag) => (
-              <li key={tag} className="rounded-full bg-mint px-2.5 py-0.5 text-[11px] font-medium text-forest">
-                {tag}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className={showDetails ? "mt-auto pt-4" : "mt-auto"}>
-          <p className={`flex items-baseline gap-2 ${showDetails ? "border-t border-line pt-4" : "mt-3"}`}>
-            <span className={`font-semibold ${showDetails ? "text-xl" : "text-lg"}`}>{formatPrice(product.price)}</span>
-            {product.isSampleData && <span className="text-[11px] text-stone">Sample price</span>}
-          </p>
-
-          <div className="mt-4 flex flex-col gap-2 @[16rem]:flex-row">
-            <a
-              href={product.affiliateUrl}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              className="flex h-10 flex-1 items-center justify-center gap-1.5 bg-ink text-sm font-semibold text-paper transition-colors duration-300 hover:bg-forest active:scale-[0.98] @[16rem]:h-11"
-              aria-label={`Check out ${product.name} at ${retailerName} (opens in a new tab)`}
-            >
-              Check it out
-              <ArrowUpRight className="size-4" aria-hidden />
-            </a>
+          <div className="flex shrink-0 gap-2">
             <button
               type="button"
               onClick={() => toggleSaved(product)}
               aria-pressed={saved}
               aria-label={`${saved ? `Remove ${product.name} from saved items` : `Save ${product.name} for later`}. ${clickCount.toLocaleString()} clicks`}
-              className={`flex h-10 items-center justify-center gap-1.5 border px-4 text-sm font-semibold transition-colors duration-300 active:scale-[0.98] @[16rem]:h-11 ${
-                saved ? "border-clay bg-clay/10 text-clay-dark" : "border-line hover:border-ink"
+              className={`grid size-10 place-items-center rounded-full transition-colors ${
+                saved ? "bg-clay/10 text-clay-dark" : "bg-cream text-ink hover:bg-sand"
               }`}
             >
-              <motion.span
-                key={saved ? "saved" : "not-saved"}
-                initial={{ scale: saved ? 0.5 : 1 }}
-                animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 500, damping: 15 }}
-                className="grid place-items-center"
-              >
-                <Heart className={`size-4 ${saved ? "fill-clay text-clay" : ""}`} aria-hidden />
-              </motion.span>
-              {saved ? "Saved" : "Save"}
-              <span className="text-xs opacity-70">{clickCount.toLocaleString()}</span>
+              <Bookmark className={`size-5 ${saved ? "fill-current" : ""}`} aria-hidden />
             </button>
+            <a
+              href={product.affiliateUrl}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              aria-label={`Visit ${retailerName} to buy ${product.name} (opens in a new tab)`}
+              className="grid size-10 place-items-center rounded-full bg-cream text-ink transition-colors hover:bg-sand"
+            >
+              <Link2 className="size-5" aria-hidden />
+            </a>
           </div>
+        </div>
+
+        <p className="mt-2 line-clamp-6 text-sm leading-snug text-ink-soft">
+          {product.description}
+        </p>
+
+        <div className="mt-auto">
+          <div className="mt-4 flex flex-col gap-2">
+            <a
+              href={product.affiliateUrl}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-md bg-ink py-3 text-center text-sm font-semibold text-paper transition-colors duration-300 hover:bg-forest active:scale-[0.98]"
+              aria-label={`Shop ${product.name} at ${retailerName} for ${formatPrice(product.price)} (opens in a new tab)`}
+            >
+              {formatPrice(product.price)} from {retailerName}
+            </a>
+          </div>
+          {product.isSampleData && <p className="mt-2 text-center text-xs text-stone">Sample price</p>}
           <p className="mt-2 text-xs leading-relaxed text-stone">
             We may earn a commission if you buy through this link.
           </p>

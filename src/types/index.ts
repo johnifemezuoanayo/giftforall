@@ -84,7 +84,8 @@ export type ListingPage = {
   interests: InterestId[];
   related: string[];
   guideId: string;
-  body?: string[];
+  featured?: boolean;
+  body?: string | string[];
   readTime?: string;
   feature: RecipientFeature;
   metaTitle?: string;
@@ -118,6 +119,7 @@ export type Occasion = {
 
 export type Article = {
   id: string;
+  featured?: boolean;
   label: string;
   title: string;
   intro: string;
@@ -125,7 +127,7 @@ export type Article = {
   readTime: string;
   image: Photo;
   // Paragraphs shown on the guide's own page.
-  body?: string[];
+  body?: string | string[];
   // Decides which products the guide lists.
   rule?: ProductRule;
   manualProductOrder?: boolean;

@@ -42,6 +42,7 @@ function mergeGuidePages(articles: Article[], pages: ListingPage[]) {
         href: `/guides/${page.slug}`,
         readTime: page.readTime || "3 min read",
         image: page.feature.image,
+        featured: page.featured,
         body: page.body,
         rule: page.rule,
         manualProductOrder: true,

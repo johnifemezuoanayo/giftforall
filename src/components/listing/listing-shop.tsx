@@ -284,7 +284,7 @@ export function ListingShop({ gridTitle, products, interests, guide, children }:
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <ProductCard product={item.product} sizes="(min-width: 1440px) 420px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" showDetails />
+                    <ProductCard product={item.product} sizes="(min-width: 1440px) 420px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" />
                   </motion.li>
                 ),
               )}

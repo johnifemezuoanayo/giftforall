@@ -463,7 +463,6 @@ export function GiftFinder({ data }: { data: FinderData }) {
                       <ProductCard
                         product={match.product}
                         sizes="(min-width: 1280px) 280px, (min-width: 640px) 40vw, 92vw"
-                        showDetails
                       />
                     </div>
                   </li>

@@ -21,6 +21,7 @@ import type { Audience, Product } from "@/types";
 import { ProductActions } from "./product-actions";
 import { ProductCard } from "./product-card";
 import { ProductGallery } from "./product-gallery";
+import { RichText } from "@/components/ui/rich-text";
 
 const audienceLabels: Record<Audience, string> = {
   men: "Him",
@@ -170,9 +171,10 @@ export async function ProductView({ product }: { product: Product }) {
             >
               the story
             </h2>
-            <p className="mt-5 text-[1.05rem] leading-[1.85] text-ink-soft">
-              {product.details ?? product.description}
-            </p>
+            <RichText
+              content={product.details ?? product.description}
+              className="mt-5 text-[1.05rem] leading-[1.85] text-ink-soft"
+            />
           </div>
 
           <div className="md:col-span-5">

@@ -132,14 +132,14 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 active ? "z-10 opacity-100" : "z-0 opacity-0"
               }`}
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[58%] lg:[clip-path:ellipse(130%_160%_at_130%_50%)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[52%] lg:[clip-path:ellipse(130%_160%_at_130%_50%)]">
                 <Image
                   src={slide.image.src}
                   alt={slide.image.alt}
                   fill
                   priority={index === 0}
                   loading={index === 0 ? undefined : "eager"}
-                  sizes="(min-width: 1024px) 60vw, 100vw"
+                  sizes="(min-width: 1024px) 52vw, 100vw"
                   quality={80}
                   className={`object-cover transition-transform duration-[7000ms] ease-out ${active ? "scale-100" : "scale-105"}`}
                 />

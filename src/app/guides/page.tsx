@@ -47,8 +47,8 @@ function GuideStory({ article, imageSide }: { article: Article; imageSide: "left
 export default async function GuidesPage() {
   await io();
   const { articles } = await getContentWithGuides();
-  const featuredArticle = articles[0];
-  const secondaryArticles = articles.slice(1);
+  const featuredArticle = articles.find((article) => article.featured) ?? articles[0];
+  const secondaryArticles = articles.filter((article) => article.id !== featuredArticle?.id);
   const leftCount = Math.min(2, Math.ceil(secondaryArticles.length / 2));
   const leftArticles = secondaryArticles.slice(0, leftCount);
   const rightArticles = secondaryArticles.slice(leftCount, leftCount + 2);
@@ -105,9 +105,9 @@ export default async function GuidesPage() {
           >
             We&apos;ve Got Your Gift List Covered
           </h2>
-          <ul className="mx-auto mt-6 grid max-w-5xl gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-8 md:gap-x-8 md:gap-y-12">
+          <ul className="mx-auto mt-6 grid max-w-5xl gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-8 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
             {remainingArticles.map((article) => (
-              <li key={article.id}>
+              <li key={article.id} className="border border-ink bg-white p-4">
                 <ArticleCard article={article} variant="title-only" />
               </li>
             ))}

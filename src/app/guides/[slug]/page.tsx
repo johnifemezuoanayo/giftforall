@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/cards/article-card";
 import { ProductCard } from "@/components/product/product-card";
+import { RichText } from "@/components/ui/rich-text";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { homeUrl, siteUrl } from "@/config/site";
 import { getProducts } from "@/lib/api";
@@ -80,13 +81,10 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           />
         </div>
 
-        {guide.body && guide.body.length > 0 && (
-          <div className="font-editorial mx-auto mt-8 max-w-2xl space-y-4 text-[1.08rem] leading-[1.45] text-ink-soft md:mt-10">
-            {guide.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        )}
+        <RichText
+          content={guide.body}
+          className="font-editorial mx-auto mt-8 max-w-2xl text-[1.08rem] leading-[1.45] text-ink-soft md:mt-10"
+        />
 
         <section aria-labelledby="picks-title" className="mt-12 md:mt-16">
           <h2 id="picks-title" className="text-center font-display text-3xl capitalize text-forest md:text-4xl">
@@ -98,13 +96,11 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           <p className="mt-2 text-center text-xs text-stone">
             We may earn a commission when you buy through links on this page.
           </p>
-          <ul className="mx-auto mt-9 max-w-2xl divide-y divide-line border-y border-line">
+          <ul className="mx-auto mt-9 max-w-2xl space-y-5">
             {products.map((product) => (
-              <li key={product.id} className="py-6 first:pt-6 last:pb-6 md:py-8">
+              <li key={product.id}>
                 <ProductCard
                   product={product}
-                  showDetails
-                  layout="editorial"
                   sizes="(min-width: 768px) 40vw, 92vw"
                 />
               </li>

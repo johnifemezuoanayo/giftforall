@@ -4,9 +4,9 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import type { Article } from "@/types";
 
 export function GuidesSection({ articles }: { articles: Article[] }) {
-  const [feature, second, third] = articles.slice(0, 3);
-  if (!feature || !second) return null;
-  const displayStories = third ? [second, feature, third] : [feature, second];
+  const feature = articles.find((article) => article.featured) ?? articles[0];
+  if (!feature) return null;
+  const displayStories = [feature, ...articles.filter((article) => article.id !== feature.id).slice(0, 5)];
 
   return (
     <section aria-labelledby="guides-title" className="py-20 md:py-28">
@@ -20,28 +20,14 @@ export function GuidesSection({ articles }: { articles: Article[] }) {
           />
         </Reveal>
 
-        <ul
-          className={`grid gap-8 ${
-            third ? "md:grid-cols-[1fr_1.15fr_1fr] md:gap-6 lg:gap-10" : "sm:grid-cols-2"
-          }`}
-        >
+        <ul className="grid gap-x-6 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:gap-x-10">
           {displayStories.map((article, index) => (
             <li
               key={article.id}
-              className={
-                third
-                  ? index === 0
-                    ? "md:pr-6"
-                    : index === 1
-                      ? "border-t border-dotted border-stone/50 pt-8 md:border-l md:border-t-0 md:px-6 md:pt-0"
-                      : "border-t border-dotted border-stone/50 pt-8 md:border-l md:border-t-0 md:pl-6 md:pt-0"
-                  : index === 1
-                    ? "border-t border-dotted border-stone/50 pt-8 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0"
-                    : ""
-              }
+              className={`border border-ink bg-white p-4 ${index === 0 ? "md:col-span-2 md:row-span-2" : ""}`}
             >
               <Reveal delay={index * 0.06}>
-                <ArticleCard article={article} variant={third && index === 1 ? "title-only" : "title-only-short"} />
+                <ArticleCard article={article} variant={index === 0 ? "feature" : "title-only"} />
               </Reveal>
             </li>
           ))}

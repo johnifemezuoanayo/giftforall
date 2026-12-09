@@ -2,7 +2,6 @@ import { io } from "next/cache";
 import { Hero } from "@/components/sections/hero";
 import { PromiseStrip } from "@/components/sections/promise-strip";
 import { RecipientsSection } from "@/components/sections/recipients-section";
-import { CollectionsSection } from "@/components/sections/collections-section";
 import { TrendingSection } from "@/components/sections/trending-section";
 import { OccasionsSection } from "@/components/sections/occasions-section";
 import { GuidesSection } from "@/components/sections/guides-section";
@@ -21,10 +20,9 @@ export default async function HomePage() {
       <Hero shortcuts={content.heroShortcuts} slides={content.heroSlides} />
       <PromiseStrip />
       <RecipientsSection recipients={content.recipients} />
-      <CollectionsSection collections={content.collections} />
+      <GuidesSection articles={content.articles} />
       <TrendingSection products={trendingProducts} />
       <OccasionsSection occasions={content.occasions} />
-      <GuidesSection articles={content.articles} />
       <VideoSection videos={content.discoveryVideos} />
       <NewsletterSection />
     </>
