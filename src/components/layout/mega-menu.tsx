@@ -36,7 +36,7 @@ export function MegaMenu({ menu, id, onNavigate }: MegaMenuProps) {
               href={link.href}
               onClick={onNavigate}
               aria-current={isActive(link.href) ? "page" : undefined}
-              className={`relative flex items-center py-1.5 pl-6 pr-3 text-[0.95rem] transition-colors before:absolute before:left-0 before:top-1/2 before:h-px before:w-4 before:-translate-y-1/2 before:bg-forest-dark before:content-[''] ${
+              className={`relative flex items-center py-1.5 pl-6 pr-3 text-[0.95rem] transition-colors before:absolute before:left-0 before:top-1/2 before:h-px before:w-4 before:-translate-y-1/2 before:bg-black before:content-[''] ${
                 isActive(link.href)
                   ? "font-semibold text-ink"
                   : "text-ink hover:bg-brand-light"

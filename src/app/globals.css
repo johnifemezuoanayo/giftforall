@@ -2,6 +2,7 @@
 
 @theme {
   --color-paper: #ffffff;
+  --color-site-background: #F9F9F9;
   --color-cream: #f4f4f2;
   --color-sand: #e6ddcf;
   --color-ink: #1d1b18;
@@ -21,10 +22,10 @@
   --color-gold: var(--color-brand);
   --color-mint: #e2efe9;
 
-  --font-display: var(--font-barlow-semi-condensed), system-ui, sans-serif;
-  --font-sans: var(--font-barlow-semi-condensed), system-ui, sans-serif;
-  --font-logo: var(--font-barlow-semi-condensed), system-ui, sans-serif;
-  --font-product: var(--font-barlow-semi-condensed), system-ui, sans-serif;
+  --font-display: "Libre Franklin Variable", system-ui, sans-serif;
+  --font-sans: "Libre Franklin Variable", system-ui, sans-serif;
+  --font-logo: "Libre Franklin Variable", system-ui, sans-serif;
+  --font-product: "Libre Franklin Variable", system-ui, sans-serif;
   --font-editorial: var(--font-lora), Georgia, serif;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -36,7 +37,7 @@
   }
 
   body {
-    background: var(--color-paper);
+    background: var(--color-site-background);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -74,7 +75,7 @@
 
 @utility container-page {
   width: 100%;
-  max-width: 1300px;
+  max-width: 1100px;
   margin-inline: auto;
   padding-inline: 1.25rem;
 

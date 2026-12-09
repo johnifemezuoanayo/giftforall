@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { io } from "next/cache";
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
-import { Barlow_Semi_Condensed, Lora } from "next/font/google";
+import { Lora } from "next/font/google";
 import { siteUrl } from "@/config/site";
 import { getCategories, getContent } from "@/lib/api";
 import { Providers } from "@/components/providers";
@@ -11,14 +11,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SavedDrawer } from "@/components/saved/saved-drawer";
 import { SavedToast } from "@/components/saved/saved-toast";
+import "@fontsource-variable/libre-franklin";
 import "./globals.css";
-
-const barlowSemiCondensed = Barlow_Semi_Condensed({
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-barlow-semi-condensed",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const lora = Lora({
   weight: ["400", "500", "600", "700"],
@@ -64,7 +58,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${barlowSemiCondensed.variable} ${lora.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={lora.variable} data-scroll-behavior="smooth">
       <body className="flex min-h-screen flex-col">
         <Suspense fallback={<main className="grid min-h-screen place-items-center" aria-busy="true">Loading gifts...</main>}>
           <SiteLayout>{children}</SiteLayout>

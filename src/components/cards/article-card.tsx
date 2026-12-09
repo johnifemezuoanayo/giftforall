@@ -21,9 +21,7 @@ function ReadLink({ article }: { article: Article }) {
 function Meta({ article }: { article: Article }) {
   return (
     <p className="eyebrow flex items-center gap-2 text-clay">
-      {article.label}
-      <span className="size-1 rounded-full bg-stone/50" aria-hidden />
-      <span className="font-medium normal-case tracking-normal  text-stone">{article.readTime}</span>
+      <span className="font-medium normal-case tracking-normal text-stone">{article.readTime}</span>
     </p>
   );
 }
@@ -46,7 +44,7 @@ export function ArticleCard({ article, variant = "standard" }: ArticleCardProps)
             className="object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]"
           />
         </div>
-        <h3 className="mt-4 font-display text-xl leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 md:text-2xl">
+        <h3 className="mt-2 font-display text-xl leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 md:text-2xl">
           {article.title}
         </h3>
       </Link>
@@ -91,7 +89,7 @@ export function ArticleCard({ article, variant = "standard" }: ArticleCardProps)
           className="object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]"
         />
       </div>
-      <div className={isFeature ? "mt-6 max-w-2xl" : "mt-5"}>
+      <div className={isFeature ? "mt-6 max-w-2xl" : "mt-"}>
         <Meta article={article} />
         <h3
           className={`mt-3 ${isFeature ? "font-editorial font-semibold" : "font-display"} leading-[1.15] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 ${
@@ -101,7 +99,7 @@ export function ArticleCard({ article, variant = "standard" }: ArticleCardProps)
           {article.title}
         </h3>
         {!isFeature && <p className="mt-3 leading-relaxed text-stone">{article.intro}</p>}
-        <ReadLink article={article} />
+        {/* <ReadLink article={article} /> */}
       </div>
     </Link>
   );

@@ -29,8 +29,8 @@ export function Logo({
         alt=""
         width={isLight ? 1468 : 2292}
         height={isLight ? 456 : 681}
-        sizes={isLarge ? "240px" : "180px"}
-        className={`h-auto shrink-0 ${isLarge ? "w-[240px]" : "w-[180px]"}`}
+        sizes={isLarge ? "240px" : "(min-width: 640px) 180px, 140px"}
+        className={`h-auto shrink-0 ${isLarge ? "w-[240px]" : "w-[140px] sm:w-[180px]"}`}
       />
     </Link>
   );

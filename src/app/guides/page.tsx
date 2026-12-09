@@ -34,8 +34,7 @@ function GuideStory({ article, imageSide }: { article: Article; imageSide: "left
         />
       </div>
       <div className={`min-w-0 ${imageOnRight ? "order-1" : ""}`}>
-        <p className="eyebrow text-clay">{article.label}</p>
-        <h3 className="mt-1 font-display text-lg leading-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+        <h3 className="font-display text-lg leading-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
           {article.title}
         </h3>
         {imageOnRight && <p className="mt-2 line-clamp-3 text-sm leading-snug text-stone">{article.intro}</p>}
@@ -57,27 +56,24 @@ export default async function GuidesPage() {
 
   return (
     <div className="container-page pb-20 pt-4 md:pb-28 md:pt-6">
-      <Breadcrumbs
+      {/* <Breadcrumbs
         crumbs={[
           { label: "Home", href: homeUrl },
           { label: "Gift guides", href: "/guides" },
         ]}
-      />
+      /> */}
 
       <h1 className="sr-only">Gift guides</h1>
 
       {featuredArticle && (
-        <div className="mt-10 grid items-start gap-x-6 gap-y-12 md:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] xl:gap-x-8">
+        <div className="mt-0 grid items-start gap-x-6 gap-y-12  lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] xl:gap-x-8">
           <div className="lg:col-start-2 lg:row-start-1">
             <ArticleCard article={featuredArticle} variant="feature" />
           </div>
 
           {leftArticles.length > 0 && (
-            <section aria-labelledby="latest-guides-title" className="lg:col-start-1 lg:row-start-1">
-              <h2 id="latest-guides-title" className="mb-5 font-display text-2xl leading-tight md:text-3xl">
-                Latest gift guides
-              </h2>
-              <ul className="divide-y divide-stone/30">
+            <section aria-labelledby="latest-guides-title" className="border-t-2  lg:col-start-1 lg:row-start-1">
+              <ul className="divide-y pt-4 divide-stone/30">
                 {leftArticles.map((article) => (
                   <li key={article.id} className="py-4 first:pt-0 last:pb-0">
                     <GuideStory article={article} imageSide="left" />
@@ -89,7 +85,7 @@ export default async function GuidesPage() {
 
           {rightArticles.length > 0 && (
             <section aria-label="More gift guides" className="lg:col-start-3 lg:row-start-1">
-              <ul className="divide-y divide-stone/50 border-t border-stone/50">
+              <ul className="divide-y divide-stone/50 border-t-2 0">
                 {rightArticles.map((article) => (
                   <li key={article.id} className="py-5 first:pt-4 last:pb-0">
                     <GuideStory article={article} imageSide="right" />

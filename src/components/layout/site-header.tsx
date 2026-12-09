@@ -21,7 +21,7 @@ function CountBadge({ count }: { count: number }) {
 }
 
 const utilityLinkClass =
-  "flex h-10 items-center gap-2 rounded-[3px] px-2.5 text-sm font-medium text-forest transition-colors hover:bg-brand-light sm:px-3";
+  "h-10 items-center gap-2 rounded-[3px] px-2.5 text-sm font-medium text-forest transition-colors hover:bg-brand-light sm:px-3";
 
 export function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -60,8 +60,8 @@ export function SiteHeader() {
 
   return (
     <>
-      <header ref={headerRef} className="sticky top-0 z-40 border-b border-line bg-white" onMouseLeave={hideMenuSoon}>
-        <div className="container-page grid grid-cols-[1fr_auto] items-center gap-x-3 px-2 py-2.5 md:px-8 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-5 lg:px-8 lg:py-3 xl:px-12 2xl:px-0">
+      <header ref={headerRef} className="sticky top-0 z-40 border-b border-none bg-white" onMouseLeave={hideMenuSoon}>
+        <div className="container-page grid grid-cols-[1fr_auto] items-center gap-x-3 px-2 py-2.5 md:px-8 lg:min-h-[72px] lg:grid-cols-[180px_minmax(0,1fr)_auto] lg:gap-6 lg:px-8 lg:py-3 xl:px-12 2xl:px-0">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -71,33 +71,31 @@ export function SiteHeader() {
             >
               <Menu className="size-5" aria-hidden />
             </button>
-            <Logo className="shrink-0 lg:hidden" />
-            <form
-              role="search"
-              action="/search"
-              method="get"
-              className="hidden h-9 w-64 items-center border border-stone/60 bg-white pl-3 pr-2 transition-colors focus-within:border-forest lg:flex xl:w-72"
-            >
-              <label htmlFor="header-search" className="sr-only">
-                Search for gifts
-              </label>
-              <input
-                id="header-search"
-                name="q"
-                type="search"
-                required
-                placeholder="Search..."
-                className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-stone [&::-webkit-search-cancel-button]:hidden"
-              />
-              <button type="submit" className="grid size-7 shrink-0 place-items-center text-ink transition-colors hover:text-forest" aria-label="Search">
-                <Search className="size-4" aria-hidden />
-              </button>
-            </form>
+            <Logo className="shrink-0" />
           </div>
 
-          <div className="hidden justify-self-center lg:block">
-            <Logo size="large" />
-          </div>
+          <form
+            role="search"
+            action="/search"
+            method="get"
+            className="hidden h-10 w-full max-w-[620px] items-center gap-2 rounded-md border border-stone/60 bg-white px-3 transition-colors focus-within:border-forest lg:col-start-2 lg:row-start-1 lg:mx-auto lg:flex"
+          >
+            <Search className="size-4 shrink-0 text-stone" aria-hidden />
+            <label htmlFor="header-search" className="sr-only">
+              Search for gifts
+            </label>
+            <input
+              id="header-search"
+              name="q"
+              type="search"
+              required
+              placeholder="Search for gifts, people, and occasions"
+              className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-stone [&::-webkit-search-cancel-button]:hidden"
+            />
+            <button type="submit" className="grid size-8 shrink-0 place-items-center text-ink transition-colors hover:text-forest" aria-label="Search">
+              <Search className="size-4" aria-hidden />
+            </button>
+          </form>
 
           <nav aria-label="Your items" className="col-start-2 row-start-1 flex items-center justify-end gap-1 sm:gap-2 lg:col-start-3">
             <HeaderSearch
@@ -110,7 +108,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={openSaved}
-              className={utilityLinkClass}
+              className={`hidden ${utilityLinkClass} sm:flex`}
               aria-label={`Saved items, ${savedCount} saved`}
             >
               <span className="relative">
@@ -127,7 +125,7 @@ export function SiteHeader() {
           </nav>
         </div>
 
-        <nav aria-label="Main" className="hidden border-t border-line lg:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="container-page flex min-h-12 items-stretch justify-center gap-1 px-2 md:px-8 xl:gap-4 xl:px-12">
             {mainMenus.map((menu) => {
               const isOpen = openMenu === menu.label;
@@ -139,7 +137,7 @@ export function SiteHeader() {
                     onClick={() => (isOpen ? setOpenMenu(null) : showMenu(menu.label))}
                     aria-expanded={isOpen}
                     aria-controls={menuId}
-                    className={`relative flex h-full items-center gap-1 border-b-2 px-2 text-sm font-semibold tracking-wide transition-colors xl:px-3 ${
+                    className={`relative flex h-full items-center gap-1 border-b-2 px-2 text-sm font-bold tracking-normal transition-colors xl:px-3 ${
                       isOpen
                         ? "border-brand text-forest"
                         : "border-transparent text-ink hover:border-brand hover:text-forest"
